@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Menu</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f8f8f8;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    select {
+      padding: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 15px;
+      text-align: center;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card h3 {
+      margin: 10px 0 5px;
+      color: #444;
+    }
+
+    .price {
+      color: green;
+      font-weight: bold;
+    }
+
+    .category {
+      font-size: 14px;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🍴 Restaurant Menu</h1>
+  <div class="controls">
+    <select id="filter">
+      <option value="all">All Categories</option>
+      <option value="starter">Starters</option>
+      <option value="main">Main Course</option>
+      <option value="dessert">Desserts</option>
+      <option value="drink">Drinks</option>
+    </select>
+
+    <select id="sort">
+      <option value="default">Sort by</option>
+      <option value="low-high">Price: Low to High</option>
+      <option value="high-low">Price: High to Low</option>
+    </select>
+  </div>
+  <div class="menu" id="menu">
+    <div class="card" data-category="starter" data-price="150">
+      <h3>Spring Rolls</h3>
+      <p class="category">Starter</p>
+      <p class="price">₹150</p>
+    </div>
+
+    <div class="card" data-category="main" data-price="350">
+      <h3>Paneer Butter Masala</h3>
+      <p class="category">Main Course</p>
+      <p class="price">₹350</p>
+    </div>
+
+    <div class="card" data-category="dessert" data-price="120">
+      <h3>Gulab Jamun</h3>
+      <p class="category">Dessert</p>
+      <p class="price">₹120</p>
+    </div>
+
+    <div class="card" data-category="drink" data-price="100">
+      <h3>Mango Lassi</h3>
+      <p class="category">Drink</p>
+      <p class="price">₹100</p>
+    </div>
+
+    <div class="card" data-category="main" data-price="400">
+      <h3>Chicken Biryani</h3>
+      <p class="category">Main Course</p>
+      <p class="price">₹400</p>
+    </div>
+
+    <div class="card" data-category="dessert" data-price="200">
+      <h3>Chocolate Cake</h3>
+      <p class="category">Dessert</p>
+      <p class="price">₹200</p>
+    </div>
+  </div>
+
+  <script>
+    const filterSelect = document.getElementById("filter");
+    const sortSelect = document.getElementById("sort");
+    const menu = document.getElementById("menu");
+    const cards = Array.from(menu.children);
+    filterSelect.addEventListener("change", () => {
+      const category = filterSelect.value;
+      cards.forEach(card => {
+        card.style.display = (category === "all" || card.dataset.category === category) 
+          ? "block" : "none";
+      });
+    });
+    sortSelect.addEventListener("change", () => {
+      let sortedCards = [...cards];
+      if (sortSelect.value === "low-high") {
+        sortedCards.sort((a, b) => a.dataset.price - b.dataset.price);
+      } else if (sortSelect.value === "high-low") {
+        sortedCards.sort((a, b) => b.dataset.price - a.dataset.price);
+      }
+      menu.innerHTML = "";
+      sortedCards.forEach(card => menu.appendChild(card));
+    });
+  </script>
+
+</body>
+</html>
+
